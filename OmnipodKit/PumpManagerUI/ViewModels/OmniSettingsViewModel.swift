@@ -532,6 +532,16 @@ class OmniSettingsViewModel: ObservableObject {
         }
     }
 
+    /// VoiceOver text for the reservoir level, with the "~" of an approximate level spoken as a word
+    func spokenReservoirText(for level: ReservoirLevel, approximateLevel: Double? = nil) -> String {
+        if case .aboveThreshold = level, let approximateLevel {
+            let quantity = LoopQuantity(unit: .internationalUnit, doubleValue: approximateLevel)
+            return String(format: LocalizedString("About %1$@", comment: "Accessibility format string for approximate reservoir level (1: approximate reservoir level with units)"),
+                          reservoirVolumeFormatter.string(from: quantity) ?? "")
+        }
+        return reservoirText(for: level)
+    }
+
     var suspendResumeActionText: String {
         let defaultText = LocalizedString("Suspend Insulin Delivery", comment: "Text for suspend resume button when insulin delivery active")
 
