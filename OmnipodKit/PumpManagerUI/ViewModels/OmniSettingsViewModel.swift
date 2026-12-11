@@ -518,7 +518,7 @@ class OmniSettingsViewModel: ObservableObject {
             if let approximateLevel {
                 // "~" marks the amount as approximated from the fill amount
                 let quantity = LoopQuantity(unit: .internationalUnit, doubleValue: approximateLevel)
-                return String(format: LocalizedString("~%1$@", comment: "Format string for approximate reservoir level while the pod reads above its max measurable threshold. (1: approximate reservoir level with units)"),
+                return String(format: LocalizedString("~%1$@", comment: "Format string for approximate reservoir level while the pod reads 50+ U. (1: approximate reservoir level with units)"),
                               reservoirVolumeFormatter.string(from: quantity) ?? "")
             }
             let quantity = LoopQuantity(unit: .internationalUnit, doubleValue: Pod.maximumReservoirReading)
